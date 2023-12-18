@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "maaddiiFoodDelivery",
+    "slug": "maaddiiFoodDelivery",
+    "version": "1.0.0",
+    "assetBundlePatterns": [
+      "**/*"
+    ]
+  },
+  "name": "maaddiiFoodDelivery"
+}
