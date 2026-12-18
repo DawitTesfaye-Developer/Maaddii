@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Food Delivery",
+    "slug": "food-delivery-customer",
+    "scheme": "fooddelivery",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.yourcompany.fooddelivery",
+      "supportsTablet": false,
+      "config": { "googleMapsApiKey": "YOUR_IOS_MAPS_KEY" },
+      "infoPlist": { "NSLocationWhenInUseUsageDescription": "We use your location to find restaurants near you and to set your delivery spot." }
+    },
+    "android": {
+      "package": "com.yourcompany.fooddelivery",
+      "googleServicesFile": "./google-services.json",
+      "config": { "googleMaps": { "apiKey": "YOUR_ANDROID_MAPS_KEY" } },
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-location", { "locationWhenInUsePermission": "We use your location to find restaurants near you." }],
+      "expo-notifications",
+      "@stripe/stripe-react-native",
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ]
+  }
+}

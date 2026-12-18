@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans text-base;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+
+  /* Numbers should never jitter */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* All headings use tight tracking — international standard */
+  h1, h2, h3, h4, h5 {
+    @apply tracking-tight;
+  }
+
+  /* Focus rings — one style everywhere */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  /* ── Buttons ── 3 sizes × 3 variants only */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl font-semibold transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed
+           active:scale-[0.98];
+  }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .btn-md { @apply px-4 py-2 text-sm; }
+  .btn-lg { @apply px-6 py-3 text-base; }
+
+  .btn-primary {
+    @apply btn btn-md bg-brand-500 text-white
+           hover:bg-brand-600 shadow-brand;
+  }
+  .btn-secondary {
+    @apply btn btn-md bg-white text-slate-700
+           border border-slate-200 hover:bg-slate-50 hover:border-slate-300
+           shadow-soft;
+  }
+  .btn-danger {
+    @apply btn btn-md bg-white text-red-600
+           border border-red-200 hover:bg-red-50;
+  }
+  .btn-ghost {
+    @apply btn btn-md text-slate-600 hover:bg-slate-100;
+  }
+
+  /* ── Cards ── 1 treatment */
+  .card {
+    @apply bg-white rounded-2xl border border-slate-100 shadow-soft;
+  }
+  .card-hover {
+    @apply card transition-shadow duration-200 hover:shadow-float;
+  }
+
+  /* ── Inputs ── 1 treatment */
+  .input {
+    @apply w-full bg-white border border-slate-200 rounded-xl
+           px-3.5 py-2.5 text-base text-slate-900
+           placeholder:text-slate-400
+           transition-all
+           focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-50;
+  }
+
+  /* ── Badges ── 1 shape, semantic colors only */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5
+           rounded-md text-2xs font-bold uppercase tracking-wider;
+  }
+  .badge-dot {
+    @apply w-1.5 h-1.5 rounded-full;
+  }
+
+  /* ── Tables ── 1 treatment */
+  .table { @apply w-full text-base; }
+  .table thead th {
+    @apply px-4 py-3 text-2xs font-bold text-slate-500 uppercase
+           tracking-wider text-left bg-slate-50 border-b border-slate-100;
+  }
+  .table tbody td {
+    @apply px-4 py-3.5 border-b border-slate-50 text-slate-700;
+  }
+  .table tbody tr {
+    @apply transition-colors hover:bg-slate-50/60;
+  }
+
+  /* ── Empty states ── 1 treatment */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-16 px-6 text-center;
+  }
+  .empty-icon {
+    @apply w-12 h-12 rounded-2xl bg-slate-100 text-slate-400
+           flex items-center justify-center mb-4;
+  }
+}
