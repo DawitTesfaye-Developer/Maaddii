@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Maaddii Driver",
+    "slug": "maaddii-driver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "maaddiidriver",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-secure-store",
+      "expo-location",
+      [
+        "expo-notifications",
+        { "icon": "./assets/notification-icon.png", "color": "#c8392b" }
+      ]
+    ],
+    "android": {
+      "package": "et.maaddii.driver",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "et.maaddii.driver",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Maaddii uses your location to send you nearby orders.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Maaddii needs location in the background to track your deliveries."
+      }
+    }
+  }
+}
