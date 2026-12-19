@@ -86,3 +86,33 @@ vendor/
 dist/
 build/
 .expo/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Expo local configuration
+.expo/
+.expo-shared/
+
+# Android local signing files
+*.keystore
+*.jks
+!release.keystore.example
+
+# Firebase local configuration
+google-services.json
+GoogleService-Info.plist
+
+# Local credentials
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Local development
+.DS_Store
+.idea/
+.vscode/*.local
